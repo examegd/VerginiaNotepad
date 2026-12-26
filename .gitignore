@@ -1,0 +1,6 @@
+bin/
+obj/
+ReleaseBuild/
+.run/
+.vs/
+*.csproj.user

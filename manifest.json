@@ -1,0 +1,10 @@
+{
+  "id": "VirginiaNotepad",
+  "name": "VirginiaNotepad",
+  "author": "examegd",
+  "version": "1.0.0",
+  "description": "Gives Virginia a native Kelvin-style 3D notepad with orders. Singleplayer.",
+  "gameVersion": "1.0.0",
+  "platform": "RedLoader",
+  "type": "Mod"
+}
