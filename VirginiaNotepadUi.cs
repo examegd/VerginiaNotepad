@@ -242,10 +242,10 @@ public class VirginiaNotepadUi
             ScanAllTapActors();
         }
 
-        if (_notepadTex == null || _entries.Count == 0 || _isVirginiaMode)
+        if ((_notepadTex == null || _entries.Count == 0) && Time.time >= _nextSearchAt)
         {
-            SetArrowsVisible(false);
-            return;
+            _nextSearchAt = Time.time + 3.0f;
+            ScanAllTapActors();
         }
 
         var cam = Camera.main;
@@ -399,13 +399,18 @@ public class VirginiaNotepadUi
     {
         try
         {
-            var taps = UnityEngine.Object.FindObjectsOfType<ShoulderTapActor>();
-            if (taps == null || taps.Length == 0)
+            var mgr = VailActorManager._instance;
+            if (mgr == null || mgr._activeActors is null)
                 return;
 
-            for (int i = 0; i < taps.Length; i++)
+            for (int i = 0; i < mgr._activeActors.Count; i++)
             {
-                var t = taps[i];
+                var actor = mgr._activeActors[i];
+                if (actor == null) continue;
+
+                var t = actor.GetComponentInChildren<ShoulderTapActor>(true);
+                if (t == null)
+                    t = actor.GetComponentInParent<ShoulderTapActor>();
                 if (t == null || t._vailActor == null || t._interactElements is null)
                     continue;
 
@@ -459,9 +464,6 @@ public class VirginiaNotepadUi
                             new Action(() => OnVirginiaNotepadTapped(capturedPtr))
                         );
                         entry.CustomNotepad._pressedAction.AddListener(entry.KeepAliveAction);
-                        entry.CustomNotepad._pressedAction.AddListener(
-                            DelegateSupport.ConvertDelegate<UnityAction>(new Action(() => OnVirginiaNotepadTapped(capturedPtr)))
-                        );
 
                         _entries[ptr] = entry;
                         break;

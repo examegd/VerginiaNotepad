@@ -6,5 +6,7 @@
   "description": "Gives Virginia a native Kelvin-style 3D notepad with orders. Singleplayer.",
   "gameVersion": "1.0.0",
   "platform": "RedLoader",
-  "type": "Mod"
+  "type": "Mod",
+  "platform": "Client",
+  "url": "https://github.com/examegd/VerginiaNotepad"
 }

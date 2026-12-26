@@ -50,7 +50,7 @@ public class VirginiaNotepad : SonsMod
 
     private static readonly Dictionary<IntPtr, VirginiaState> _states = new();
     private static readonly List<IntPtr> _staleKeys = new();
-
+    
     private static VailActor _cachedVirginia;
     private static VailActor _talkVirginia;
     private static float _nextVirginiaSearchAt;
@@ -370,7 +370,7 @@ private static void TickFollow(VirginiaState s)
 
     bool needsRepath = !v._hasPath
         || v._pathNodes is null
-        || v._pathNodes.Count != 2
+        || v._pathNodes.Count == 0
         || Vector3.Distance(v._activePathTargetPos, target) > 2.0f;
 
     if (needsRepath)
@@ -409,7 +409,9 @@ private static void TickGuard(VirginiaState s)
             var dir = (v.transform.position - enemyPos).normalized;
             var engagePos = enemyPos + dir * (EnemyEngageDistance - 0.5f);
             engagePos.y = enemyPos.y;
-            MoveVirginiaTo(v, engagePos);
+            if (!v._hasPath || Vector3.Distance(v._activePathTargetPos, engagePos) > 2.0f)
+
+                MoveVirginiaTo(v, engagePos);
         }
         return;
     }
@@ -446,7 +448,7 @@ private static void TickGuard(VirginiaState s)
         s.PatrolPauseUntil = Time.time + UnityEngine.Random.Range(4.5f, 7.5f);
         TryClearPath(v);
     }
-    else if (!v._hasPath || v._pathNodes is null || v._pathNodes.Count != 2)
+    else if (!v._hasPath || v._pathNodes is null || v._pathNodes.Count == 0)
     {
         MoveVirginiaTo(v, s.PatrolTarget);
     }
