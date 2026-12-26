@@ -31,8 +31,8 @@ Gives Virginia a **native notepad** so you can finally give her orders in **Sing
 - **`E` / `Enter`**: Confirm order
 - **`Esc` / Cancel**: Close notepad
 
-##Other projects
-###Mods
-AnarchyBox for R.E.P.O - https://github.com/examegd/AnarchyBox-R.E.P.O
-###Other
-EXisQuant - https://github.com/examegd/EXisQuant
+## Other projects
+### Mods
+**AnarchyBox for R.E.P.O** - https://github.com/examegd/AnarchyBox-R.E.P.O
+### Other
+**EXisQuant** - https://github.com/examegd/EXisQuant
